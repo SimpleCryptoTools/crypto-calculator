@@ -24,3 +24,11 @@ const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].fi
 assert.ok(scripts.length, "No inline application JavaScript found");
 for (let i = 0; i < scripts.length; i++) { const file = ".quality-inline-" + i + ".js"; writeFileSync(file, scripts[i]); const result = spawnSync(process.execPath, ["--check", file], { encoding: "utf8" }); unlinkSync(file); assert.equal(result.status, 0, result.stderr || "Inline JavaScript syntax failed"); }
 console.log("✓ JavaScript syntax (" + scripts.length + " inline script block(s))");
+
+assert.match(html, /function readStored\s*\([^)]*\)\s*\{[^}]*try\s*\{[^}]*localStorage\.getItem/s, "Stored data reads must tolerate unavailable or corrupt localStorage");
+assert.match(html, /function saveAssets\s*\(\)\s*\{\s*try\s*\{\s*localStorage\.setItem/s, "Portfolio writes must tolerate localStorage failures");
+assert.match(html, /function saveAlerts\s*\(\)\s*\{\s*try\s*\{\s*localStorage\.setItem/s, "Alert writes must tolerate localStorage failures");
+assert.match(html, /if\s*\(!r\.ok\)\s*throw/, "Price and chart API calls must reject non-success HTTP responses");
+assert.match(html, /Price fetch failed|قیمت‌ها دریافت نشدند/, "Price API failures must be surfaced to the user");
+assert.match(html, /Chart unavailable|نمودار دریافت نشد/, "Chart API failures must be surfaced to the user");
+console.log("✓ browser storage failure guards and API error feedback");
