@@ -8,7 +8,7 @@ const checks = [
   ["canonical URL", /rel=["']canonical["']/i],
   ["live price loader", /async function getPrices\s*\(/],
   ["live price response validation", /No valid prices in response/],
-  ["chart timestamp validation", /Number\.isFinite\(Number\(point\[0\]\)\)/],
+  ["chart timestamp validation", /Number.isFinite(point[0])/],
   ["profit/loss calculator", /function calc\s*\(/],
   ["portfolio storage", /ccAssets/], ["price alerts", /ccAlerts/],
   ["7-day chart loader", /loadChart/], ["calculate control", /id=["']calculate["']/],
