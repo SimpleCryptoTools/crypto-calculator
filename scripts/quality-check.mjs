@@ -13,7 +13,7 @@ const checks = [
   ["refresh control", /id=["']refresh["']/], ["safe stored-data parsing", /function readStored\s*\(/],
   ["fee-adjusted proceeds", /a\s*\*\s*s\s*\*\s*\(\s*1\s*-\s*sf\s*\/\s*100\s*\)/],
   ["high-DPI chart sizing", /devicePixelRatio/],
-  ["single-point chart safety", /Math\.max\(1,points\.length-1\)/]
+  ["single-point chart safety", /Math\.max\(\s*1\s*,\s*validPoints\.length\s*-\s*1\s*\)/]
 ];
 for (const [label, pattern] of checks) { assert.match(html, pattern, "Missing or changed requirement: " + label); console.log("✓ " + label); }
 const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].filter(m => !/application\/ld\+json/i.test(m[1])).map(m => m[2]).filter(s => s.trim());
