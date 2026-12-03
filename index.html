@@ -107,9 +107,57 @@ function saveAlerts(){try{localStorage.setItem('ccAlerts',JSON.stringify(alerts)
 $('addAlert').onclick=()=>{let target=+$('at').value;if(target<=0){alert(tr('قیمت هدف را وارد کن.','Enter a target price.'));return}alerts.push({id:Date.now(),coin:$('ac').value,target,cond:$('cond').value,hit:false});saveAlerts();$('at').value=''};
 function checkAlerts(){let changed=false;alerts.forEach(a=>{let p=prices[a.coin]?.usd;if(!a.hit&&p!=null&&((a.cond==='above'&&p>=a.target)||(a.cond==='below'&&p<=a.target))){a.hit=true;changed=true;alert(tr('هشدار قیمت '+C[a.coin][1]+': '+money(p),'Price alert '+C[a.coin][1]+': '+money(p)) )}});if(changed)saveAlerts()}
 $('loadChart').onclick=async()=>{let id=$('chartCoin').value;$('chartStatus').textContent=tr('در حال دریافت نمودار…','Loading chart…');try{let r=await fetch(`https://api.coingecko.com/api/v3/coins/${id}/market_chart?vs_currency=usd&days=7`);if(!r.ok)throw Error();let data=await r.json();draw(data.prices);$('chartStatus').textContent=tr('نمودار ۷ روز اخیر','Last 7 days')}catch(e){$('chartStatus').textContent=tr('نمودار دریافت نشد؛ کمی بعد دوباره تلاش کن.','Chart unavailable; try again later.')}}
-function draw(points){let c=$('canvas'),dpr=Math.max(1,window.devicePixelRatio||1),w=c.clientWidth||300,h=c.clientHeight||280;c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);let x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);x.fillStyle='#09192d';x.fillRect(0,0,w,h);points=Array.isArray(points)?points.filter(p=>Array.isArray(p)&&Number.isFinite(Number(p[1]))):[];if(!points.length)return;let v=points.map(p=>Number(p[1])),mi=Math.min(...v),ma=Math.max(...v),pad=50;x.strokeStyle='#203d62';x.fillStyle='#a8bdd8';x.font='13px Arial';for(let i=0;i<5;i++){let y=pad+i*(h-2*pad)/4;x.beginPath();x.moveTo(pad,y);x.lineTo(w-10,y);x.stroke();x.fillText('
-language();calc();renderAssets();renderAlerts();getPrices();setInterval(getPrices,60000);
-</script></body></html>
-+(ma-(ma-mi)*i/4).toLocaleString('en-US',{maximumFractionDigits:0}),3,y-4)}x.beginPath();points.forEach((p,i)=>{let xx=pad+i*(w-pad-10)/Math.max(1,points.length-1),yy=h-pad-(Number(p[1])-mi)/(ma-mi||1)*(h-2*pad);i?x.lineTo(xx,yy):x.moveTo(xx,yy)});x.strokeStyle='#00d39a';x.lineWidth=3;x.stroke();if(points.length===1){let yy=h-pad-(v[0]-mi)/(ma-mi||1)*(h-2*pad);x.beginPath();x.arc(pad,yy,4,0,Math.PI*2);x.fillStyle='#00d39a';x.fill()}}
+function draw(points){
+  const canvas = $('canvas');
+  const dpr = Math.max(1, window.devicePixelRatio || 1);
+  const width = canvas.clientWidth || 300;
+  const height = canvas.clientHeight || 280;
+  canvas.width = Math.round(width * dpr);
+  canvas.height = Math.round(height * dpr);
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, width, height);
+  ctx.fillStyle = '#09192d';
+  ctx.fillRect(0, 0, width, height);
+  const validPoints = Array.isArray(points)
+    ? points.filter(point => Array.isArray(point) && Number.isFinite(Number(point[1])))
+    : [];
+  if (!validPoints.length) return;
+  const values = validPoints.map(point => Number(point[1]));
+  const min = Math.min(...values);
+  const max = Math.max(...values);
+  const range = max - min || 1;
+  const pad = 50;
+  ctx.strokeStyle = '#203d62';
+  ctx.fillStyle = '#a8bdd8';
+  ctx.font = '13px Arial';
+  for (let i = 0; i < 5; i++) {
+    const y = pad + i * (height - 2 * pad) / 4;
+    const label = (max - range * i / 4).toLocaleString('en-US', { maximumFractionDigits: 2 });
+    ctx.beginPath();
+    ctx.moveTo(pad, y);
+    ctx.lineTo(width - 10, y);
+    ctx.stroke();
+    ctx.fillText(label, 3, y - 4);
+  }
+  ctx.beginPath();
+  validPoints.forEach((point, index) => {
+    const x = pad + index * (width - pad - 10) / Math.max(1, validPoints.length - 1);
+    const y = height - pad - (Number(point[1]) - min) / range * (height - 2 * pad);
+    if (index === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  });
+  ctx.strokeStyle = '#00d39a';
+  ctx.lineWidth = 3;
+  ctx.stroke();
+  if (validPoints.length === 1) {
+    const y = height - pad - (values[0] - min) / range * (height - 2 * pad);
+    ctx.beginPath();
+    ctx.arc(pad, y, 4, 0, Math.PI * 2);
+    ctx.fillStyle = '#00d39a';
+    ctx.fill();
+  }
+}
 language();calc();renderAssets();renderAlerts();getPrices();setInterval(getPrices,60000);
 </script></body></html>
