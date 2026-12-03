@@ -10,7 +10,7 @@ const checks = [
   ["profit/loss calculator", /function calc\s*\(/],
   ["portfolio storage", /ccAssets/], ["price alerts", /ccAlerts/],
   ["7-day chart loader", /loadChart/], ["calculate control", /id=["']calculate["']/],
-  ["refresh control", /id=["']refresh["']/], ["safe stored-data parsing", /function readStored\s*\(/],
+  ["refresh control", /id=["']refresh["']/], ["safe stored-data parsing", /function readStored\s*\(/], ["stored item IDs validated before HTML rendering", /Number\.isSafeInteger\(a\.id\)/],
   ["fee-adjusted proceeds", /a\s*\*\s*s\s*\*\s*\(\s*1\s*-\s*sf\s*\/\s*100\s*\)/],
   ["high-DPI chart sizing", /devicePixelRatio/],
   ["single-point chart safety", /Math\.max\(\s*1\s*,\s*validPoints\.length\s*-\s*1\s*\)/]
