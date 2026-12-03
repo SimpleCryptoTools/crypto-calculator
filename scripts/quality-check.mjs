@@ -8,27 +8,13 @@ const checks = [
   ["canonical URL", /rel=["']canonical["']/i],
   ["live price loader", /async function getPrices\s*\(/],
   ["profit/loss calculator", /function calc\s*\(/],
-  ["portfolio storage", /ccAssets/],
-  ["price alerts", /ccAlerts/],
-  ["7-day chart loader", /loadChart/],
-  ["calculate control", /id=["']calculate["']/],
-  ["refresh control", /id=["']refresh["']/],
-  ["safe stored-data parsing", /function readStored\s*\(/],
+  ["portfolio storage", /ccAssets/], ["price alerts", /ccAlerts/],
+  ["7-day chart loader", /loadChart/], ["calculate control", /id=["']calculate["']/],
+  ["refresh control", /id=["']refresh["']/], ["safe stored-data parsing", /function readStored\s*\(/],
   ["fee-adjusted proceeds", /a\s*\*\s*s\s*\*\s*\(\s*1\s*-\s*sf\s*\/\s*100\s*\)/]
 ];
-for (const [label, pattern] of checks) {
-  assert.match(html, pattern, \`Missing or changed requirement: \${label}\`);
-  console.log(\`✓ \${label}\`);
-}
-const inlineScripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
-  .filter(match => !/application\/ld\+json/i.test(match[1]))
-  .map(match => match[2]).filter(source => source.trim());
-assert.ok(inlineScripts.length, "No inline application JavaScript found");
-for (let index = 0; index < inlineScripts.length; index++) {
-  const tempFile = \`.quality-inline-\${index}.js\`;
-  writeFileSync(tempFile, inlineScripts[index]);
-  const result = spawnSync(process.execPath, ["--check", tempFile], { encoding: "utf8" });
-  unlinkSync(tempFile);
-  assert.equal(result.status, 0, result.stderr || \`JavaScript syntax check failed: \${tempFile}\`);
-}
-console.log(\`✓ JavaScript syntax (\${inlineScripts.length} inline script block(s))\`);
+for (const [label, pattern] of checks) { assert.match(html, pattern, "Missing or changed requirement: " + label); console.log("✓ " + label); }
+const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].filter(m => !/application\/ld\+json/i.test(m[1])).map(m => m[2]).filter(s => s.trim());
+assert.ok(scripts.length, "No inline application JavaScript found");
+for (let i = 0; i < scripts.length; i++) { const file = ".quality-inline-" + i + ".js"; writeFileSync(file, scripts[i]); const result = spawnSync(process.execPath, ["--check", file], { encoding: "utf8" }); unlinkSync(file); assert.equal(result.status, 0, result.stderr || "Inline JavaScript syntax failed"); }
+console.log("✓ JavaScript syntax (" + scripts.length + " inline script block(s))");
