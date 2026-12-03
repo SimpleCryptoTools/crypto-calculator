@@ -108,8 +108,10 @@ function renderAlerts(){$('arows').innerHTML=alerts.map(a=>`<tr><td>${C[a.coin][
 function saveAlerts(){try{localStorage.setItem('ccAlerts',JSON.stringify(alerts))}catch(e){}renderAlerts()}
 $('addAlert').onclick=()=>{let target=+$('at').value;if(target<=0){alert(tr('قیمت هدف را وارد کن.','Enter a target price.'));return}alerts.push({id:Date.now(),coin:$('ac').value,target,cond:$('cond').value,hit:false});saveAlerts();$('at').value=''};
 function checkAlerts(){let changed=false;alerts.forEach(a=>{let p=prices[a.coin]?.usd;if(!a.hit&&p!=null&&((a.cond==='above'&&p>=a.target)||(a.cond==='below'&&p<=a.target))){a.hit=true;changed=true;alert(tr('هشدار قیمت '+C[a.coin][1]+': '+money(p),'Price alert '+C[a.coin][1]+': '+money(p)) )}});if(changed)saveAlerts()}
-$('loadChart').onclick=async()=>{let id=$('chartCoin').value;$('chartStatus').textContent=tr('در حال دریافت نمودار…','Loading chart…');try{let r=await fetch(`https://api.coingecko.com/api/v3/coins/${id}/market_chart?vs_currency=usd&days=7`);if(!r.ok)throw Error();let data=await r.json();draw(data.prices);$('chartStatus').textContent=tr('نمودار ۷ روز اخیر','Last 7 days')}catch(e){$('chartStatus').textContent=tr('نمودار دریافت نشد؛ کمی بعد دوباره تلاش کن.','Chart unavailable; try again later.')}}
+$('loadChart').onclick=async()=>{let id=$('chartCoin').value;$('chartStatus').textContent=tr('در حال دریافت نمودار…','Loading chart…');try{let r=await fetch(`https://api.coingecko.com/api/v3/coins/${id}/market_chart?vs_currency=usd&days=7`);if(!r.ok)throw Error();let data=await r.json();if(!data||!Array.isArray(data.prices)||!data.prices.some(point=>Array.isArray(point)&&Number.isFinite(point[0])&&Number.isFinite(point[1])))throw Error('Invalid chart response');draw(data.prices);$('chartStatus').textContent=tr('نمودار ۷ روز اخیر','Last 7 days')}catch(e){$('chartStatus').textContent=tr('نمودار دریافت نشد؛ کمی بعد دوباره تلاش کن.','Chart unavailable; try again later.')}}
+let lastChartPoints = [];
 function draw(points){
+  lastChartPoints = Array.isArray(points) ? points.filter(point => Array.isArray(point) && Number.isFinite(point[0]) && Number.isFinite(point[1])) : [];
   const canvas = $('canvas');
   const dpr = Math.max(1, window.devicePixelRatio || 1);
   const width = canvas.clientWidth || 300;
@@ -122,9 +124,7 @@ function draw(points){
   ctx.clearRect(0, 0, width, height);
   ctx.fillStyle = '#09192d';
   ctx.fillRect(0, 0, width, height);
-  const validPoints = Array.isArray(points)
-    ? points.filter(point => Array.isArray(point) && Number.isFinite(Number(point[0])) && Number.isFinite(Number(point[1])))
-    : [];
+  const validPoints = lastChartPoints;
   if (!validPoints.length) return;
   const values = validPoints.map(point => Number(point[1]));
   const min = Math.min(...values);
@@ -161,5 +161,6 @@ function draw(points){
     ctx.fill();
   }
 }
+window.addEventListener('resize', () => { if (lastChartPoints.length) draw(lastChartPoints); });
 language();calc();renderAssets();renderAlerts();getPrices();setInterval(getPrices,60000);
 </script></body></html>
