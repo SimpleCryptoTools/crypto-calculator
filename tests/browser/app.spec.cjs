@@ -7,9 +7,9 @@ test("Crypto Calculator loads and calculation controls work", async ({ page }) =
   await page.locator("#buy").fill("100");
   await page.locator("#sell").fill("150");
   await page.locator("#calculate").click();
-  await expect(page.locator("#cost")).toContainText("200");
-  await expect(page.locator("#proceeds")).toContainText("300");
-  await expect(page.locator("#net")).toContainText("100");
+  await expect(page.locator("#cost")).toContainText("200.20");
+  await expect(page.locator("#proceeds")).toContainText("299.70");
+  await expect(page.locator("#net")).toContainText("99.50");
 });
 test("Crypto Calculator has no horizontal page overflow", async ({ page }) => {
   await page.goto("/");
