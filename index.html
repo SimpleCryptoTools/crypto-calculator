@@ -1,22 +1,22 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta name="google-site-verification" content="aiLK_GmJ1FCwoxOcsVbzSWB5PdupIfKCbbrLpnTTz-M" />
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="ماشین حساب ارز دیجیتال رایگان برای محاسبه سود و زیان، کارمزد معاملات، قیمت لحظه‌ای و مدیریت سبد رمزارزها. ساده و سریع.">
+<meta name="description" content="Free crypto profit calculator with live prices, trading fee estimates, portfolio tracking and 7-day charts. Calculate potential gains and losses in seconds.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#071326">
 <link rel="canonical" href="https://simplecryptotools.github.io/crypto-calculator/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="ماشین حساب ارز دیجیتال و محاسبه سود و زیان | Simple Crypto Tools">
-<meta property="og:description" content="محاسبه سود و زیان رمزارز با احتساب کارمزد، مشاهده قیمت‌ها و مدیریت سبد دارایی با ابزار رایگان.">
+<meta property="og:title" content="Free Crypto Profit Calculator & Portfolio Tracker | Simple Crypto Tools">
+<meta property="og:description" content="Calculate crypto profit and loss after fees, check indicative prices, view charts and track a portfolio with free online tools.">
 <meta property="og:url" content="https://simplecryptotools.github.io/crypto-calculator/">
 <meta property="og:site_name" content="Simple Crypto Tools">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="ماشین حساب ارز دیجیتال و سود و زیان">
-<meta name="twitter:description" content="محاسبه رایگان سود و زیان ارز دیجیتال، کارمزد و مدیریت سبد رمزارز.">
-<title>ماشین حساب ارز دیجیتال و سود و زیان | Simple Crypto Tools</title>
+<meta name="twitter:title" content="Free Crypto Profit Calculator & Portfolio Tracker">
+<meta name="twitter:description" content="Free crypto profit and loss calculator with trading fees, market prices and portfolio tools.">
+<title>Free Crypto Profit Calculator &amp; Portfolio Tracker | Simple Crypto Tools</title>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -26,7 +26,7 @@
   "applicationCategory": "FinanceApplication",
   "operatingSystem": "Any",
   "inLanguage": ["fa", "en"],
-  "description": "ابزار رایگان محاسبه سود و زیان ارز دیجیتال، قیمت بازار و مدیریت سبد رمزارز.",
+  "description": "Free crypto profit and loss calculator with market prices, fee estimates, charts and portfolio tracking.",
   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
 }
 </script>
@@ -86,11 +86,11 @@ data-en="No. This tool is designed to calculate and review market information an
   <p><a href="./crypto-profit-calculator.html" data-fa="مطالعه راهنمای کامل" data-en="Read the full guide">مطالعه راهنمای کامل</a></p>
 </section>
 
-<div class="footer" data-fa="قیمت‌ها تقریبی هستند؛ این ابزار توصیه مالی نیست." data-en="Prices are indicative; this tool is not financial advice.">قیمت‌ها تقریبی هستند؛ این ابزار توصیه مالی نیست.</div>
+<div class="footer" data-fa="قیمت‌ها تقریبی هستند؛ این ابزار توصیه مالی نیست." data-en="Prices are indicative; this tool is not financial advice.">Prices are indicative; this tool is not financial advice.<p><a href="./about.html">About</a> · <a href="./privacy.html">Privacy</a> · <a href="./terms.html">Terms</a> · <a href="./contact.html">Contact</a></p></div>
 </div>
 <script>
 const C={bitcoin:['Bitcoin','BTC'],ethereum:['Ethereum','ETH'],solana:['Solana','SOL'],binancecoin:['BNB','BNB'],ripple:['XRP','XRP'],dogecoin:['Dogecoin','DOGE'],cardano:['Cardano','ADA'],'avalanche-2':['Avalanche','AVAX'],chainlink:['Chainlink','LINK'],'the-open-network':['Toncoin','TON']};
-function readStored(key,fallback){try{let v=localStorage.getItem(key);return v===null?fallback:JSON.parse(v)}catch(e){return fallback}}function readArray(key,valid){let v=readStored(key,[]);return Array.isArray(v)?v.filter(valid):[]}let prices={},lang=readStored('ccLang','fa')==='en'?'en':'fa',assets=readArray('ccAssets',a=>a&&Number.isSafeInteger(a.id)&&a.id>=0&&C[a.coin]&&Number.isFinite(+a.amount)&&+a.amount>0&&Number.isFinite(+a.buy)&&+a.buy>=0),alerts=readArray('ccAlerts',a=>a&&Number.isSafeInteger(a.id)&&a.id>=0&&C[a.coin]&&Number.isFinite(+a.target)&&+a.target>0&&(a.cond==='above'||a.cond==='below'));
+function readStored(key,fallback){try{let v=localStorage.getItem(key);return v===null?fallback:JSON.parse(v)}catch(e){return fallback}}function readArray(key,valid){let v=readStored(key,[]);return Array.isArray(v)?v.filter(valid):[]}let prices={},lang=readStored('ccLang','en')==='fa'?'fa':'en',assets=readArray('ccAssets',a=>a&&Number.isSafeInteger(a.id)&&a.id>=0&&C[a.coin]&&Number.isFinite(+a.amount)&&+a.amount>0&&Number.isFinite(+a.buy)&&+a.buy>=0),alerts=readArray('ccAlerts',a=>a&&Number.isSafeInteger(a.id)&&a.id>=0&&C[a.coin]&&Number.isFinite(+a.target)&&+a.target>0&&(a.cond==='above'||a.cond==='below'));
 const $=x=>document.getElementById(x),tr=(fa,en)=>lang==='fa'?fa:en, money=n=>'$'+Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}),num=n=>Number(n).toLocaleString(lang==='fa'?'fa-IR':'en-US',{maximumFractionDigits:6});
 function fillSelect(id){$(id).innerHTML=Object.entries(C).map(([k,v])=>`<option value="${k}">${v[0]} (${v[1]})</option>`).join('')}['calcCoin','chartCoin','pc','ac'].forEach(fillSelect);
 function language(){document.documentElement.lang=lang;document.documentElement.dir=lang==='fa'?'rtl':'ltr';$('lang').textContent=lang==='fa'?'English':'فارسی';document.querySelectorAll('[data-fa][data-en]').forEach(e=>e.textContent=lang==='fa'?e.dataset.fa:e.dataset.en);renderPrices();renderAssets();renderAlerts();calc()}
