@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crypto Market Cap Calculator | Token Price &amp; Supply</title>
+<meta name="description" content="Calculate cryptocurrency market capitalization from token price and circulating supply, or estimate a token price from a target market cap.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://simplecryptotools.github.io/crypto-calculator/crypto-market-cap-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Crypto Market Cap Calculator">
+<meta property="og:description" content="Calculate crypto market cap and implied token prices using price, circulating supply and target market cap.">
+<meta property="og:url" content="https://simplecryptotools.github.io/crypto-calculator/crypto-market-cap-calculator.html">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Crypto Market Cap Calculator","url":"https://simplecryptotools.github.io/crypto-calculator/crypto-market-cap-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<style>
+*{box-sizing:border-box}body{font:16px/1.8 Arial,sans-serif;max-width:900px;margin:32px auto;padding:0 18px;color:#202938;background:#f8fafc}h1,h2{line-height:1.35;color:#14213d}.panel{background:#fff;border:1px solid #e3e8ef;border-radius:14px;padding:22px;margin:18px 0}label{display:block;font-weight:600;margin:12px 0 5px}input{width:100%;padding:12px;border:1px solid #bcc8d8;border-radius:8px;font:inherit}a{color:#075dcc}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.result{background:#eef6ff;padding:14px;border-radius:10px;margin-top:12px}.result strong{display:block;font-size:24px;color:#123b70;overflow-wrap:anywhere}.muted{color:#596579;font-size:14px}nav a{margin-right:14px}footer{padding:14px 0 30px}@media(max-width:620px){.grid{grid-template-columns:1fr}.panel{padding:16px}}
+</style>
+</head>
+<body>
+<nav><a href="./">Crypto Calculator</a><a href="./crypto-profit-calculator-en.html">Profit calculator guide</a><a href="./about.html">About</a><a href="./privacy.html">Privacy</a><a href="./contact.html">Contact</a></nav>
+<header><h1>Crypto Market Cap Calculator</h1><p>Estimate a cryptocurrency's market capitalization from its price and circulating supply, or calculate the implied token price for a target market cap.</p></header>
+<main>
+<section class="panel">
+<h2>Calculate market capitalization</h2>
+<p>Market capitalization is an estimate based on the current token price multiplied by the circulating supply.</p>
+<div class="grid">
+<div><label for="price">Token price (USD)</label><input id="price" type="number" min="0" step="any" value="2.50"></div>
+<div><label for="supply">Circulating supply (tokens)</label><input id="supply" type="number" min="0" step="any" value="100000000"></div>
+</div>
+<div class="result" aria-live="polite"><span>Estimated market capitalization</span><strong id="marketCap">$250,000,000.00</strong><span class="muted" id="capNote">Based on the values entered above.</span></div>
+</section>
+<section class="panel">
+<h2>Estimate price from a target market cap</h2>
+<p>Enter a target market cap and circulating supply to calculate the token price implied by that valuation.</p>
+<div class="grid">
+<div><label for="targetCap">Target market cap (USD)</label><input id="targetCap" type="number" min="0" step="any" value="500000000"></div>
+<div><label for="targetSupply">Circulating supply (tokens)</label><input id="targetSupply" type="number" min="0" step="any" value="100000000"></div>
+</div>
+<div class="result" aria-live="polite"><span>Implied token price</span><strong id="impliedPrice">$5.00</strong><span class="muted" id="priceNote">This is a mathematical estimate, not a price forecast.</span></div>
+</section>
+<section class="panel">
+<h2>Market cap formula</h2>
+<p><strong>Market cap = Token price × Circulating supply</strong></p>
+<p>For example, if a token trades at $2.50 and has 100 million tokens in circulation, its estimated market cap is $250 million. If the target market cap is $500 million with the same supply, the implied token price is $5.</p>
+</section>
+<section class="panel">
+<h2>What market capitalization does and does not mean</h2>
+<p>Market capitalization is not the amount of cash invested in a cryptocurrency, and it does not guarantee that all tokens could be sold at the displayed price. Liquidity, trading volume, token distribution and changes in circulating supply can affect how useful a market-cap comparison is.</p>
+<h2>Circulating supply vs. maximum supply</h2>
+<p>Circulating supply estimates the tokens currently available in the market. Total or maximum supply may include tokens that are locked, reserved or not yet issued. Using a different supply figure changes the market-cap calculation.</p>
+<h2>Frequently asked questions</h2>
+<h3>Can market cap predict a token's future price?</h3>
+<p>No. The calculator shows the arithmetic relationship between price, supply and market capitalization. It does not forecast demand, liquidity or future prices.</p>
+<h3>Why can two tokens with different prices have similar market caps?</h3>
+<p>Because market cap also depends on the number of tokens in circulation. A lower-priced token can have a similar market cap if its circulating supply is larger.</p>
+<h3>Is market cap the same as fully diluted valuation?</h3>
+<p>No. Market cap generally uses circulating supply. Fully diluted valuation uses a broader supply measure, often the maximum or total supply, multiplied by the token price.</p>
+</section>
+<section class="panel">
+<h2>Related free tools</h2>
+<p><a href="./">Use the crypto profit and loss calculator</a> to estimate trade results after fees, or read the <a href="./crypto-profit-calculator-en.html">crypto profit calculator guide</a>.</p>
+</section>
+</main>
+<footer><p class="muted">For informational purposes only. Cryptocurrency assets are volatile. This page is not investment, tax or financial advice.</p><p><a href="./privacy.html">Privacy</a> · <a href="./terms.html">Terms</a> · <a href="./contact.html">Contact</a></p></footer>
+<script>
+(function(){
+ const price=document.getElementById('price'), supply=document.getElementById('supply');
+ const targetCap=document.getElementById('targetCap'), targetSupply=document.getElementById('targetSupply');
+ const money=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2});
+ const number=new Intl.NumberFormat('en-US',{maximumFractionDigits:8});
+ function value(input){const n=Number(input.value);return Number.isFinite(n)&&n>=0?n:null;}
+ function update(){
+  const p=value(price),s=value(supply);
+  if(p===null||s===null||p===0||s===0){document.getElementById('marketCap').textContent='Enter a price and supply greater than zero.';}
+  else{document.getElementById('marketCap').textContent=money.format(p*s);}
+  const cap=value(targetCap),ts=value(targetSupply);
+  if(cap===null||ts===null||cap===0||ts===0){document.getElementById('impliedPrice').textContent='Enter a target market cap and supply greater than zero.';}
+  else{document.getElementById('impliedPrice').textContent=money.format(cap/ts);}
+ }
+ [price,supply,targetCap,targetSupply].forEach(function(input){input.addEventListener('input',update);});
+ update();
+})();
+</script>
+</body>
+</html>
