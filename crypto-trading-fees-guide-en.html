@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Learn how crypto trading fees affect profit and loss, calculate your break-even sell price, and compare maker, taker and withdrawal costs with worked examples.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://simplecryptotools.github.io/crypto-calculator/crypto-trading-fees-guide-en.html">
+<link rel="alternate" hreflang="en" href="https://simplecryptotools.github.io/crypto-calculator/crypto-trading-fees-guide-en.html">
+<link rel="alternate" hreflang="fa" href="https://simplecryptotools.github.io/crypto-calculator/crypto-trading-fees-guide-fa.html">
+<link rel="alternate" hreflang="x-default" href="https://simplecryptotools.github.io/crypto-calculator/crypto-trading-fees-guide-en.html">
+<meta property="og:type" content="article"><meta property="og:title" content="How Crypto Trading Fees Affect Profit and Break-Even Price">
+<meta property="og:description" content="A practical guide to buy fees, sell fees, break-even prices and net crypto profit.">
+<meta property="og:url" content="https://simplecryptotools.github.io/crypto-calculator/crypto-trading-fees-guide-en.html">
+<title>Crypto Trading Fees & Break-Even Calculator Guide | Simple Crypto Tools</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How Crypto Trading Fees Affect Profit and Break-Even Price","description":"A practical guide to crypto trading fees and net profit calculations.","mainEntityOfPage":"https://simplecryptotools.github.io/crypto-calculator/crypto-trading-fees-guide-en.html","publisher":{"@type":"Organization","name":"Simple Crypto Tools"}}</script>
+<style>*{box-sizing:border-box}body{margin:0;background:#f5f7fb;color:#1d2939;font:16px/1.8 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}.wrap{width:min(850px,calc(100% - 32px));margin:auto}.top{padding:18px 0;background:#fff;border-bottom:1px solid #e1e7ef}.top a,a{color:#145cc5}.article{margin:30px auto;background:#fff;border:1px solid #e1e7ef;border-radius:16px;padding:clamp(22px,5vw,48px)}h1{font-size:clamp(29px,5vw,42px);line-height:1.25}h2{margin-top:32px;font-size:24px;line-height:1.35}p,li{color:#344054}.formula{padding:15px;background:#eef4ff;border-left:4px solid #145cc5;border-radius:8px;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse}td,th{padding:10px;border-bottom:1px solid #e1e7ef;text-align:left}small{color:#667085}.footer{padding:20px 0 40px;font-size:13px}</style>
+</head>
+<body><header class="top"><div class="wrap"><a href="./">← Crypto Calculator</a> · <a href="./crypto-profit-calculator-en.html">Profit calculator guide</a> · <a href="./crypto-market-cap-calculator.html">Market cap calculator</a></div></header>
+<main class="wrap"><article class="article">
+<h1>How Crypto Trading Fees Affect Profit and Break-Even Price</h1>
+<p>Two trades can have the same buy price and sell price but different results after fees. To estimate a trade more realistically, include the costs charged when you buy and when you sell—not just the change in the coin's quoted price.</p>
+<h2>1. Identify every cost that applies</h2>
+<ul><li><strong>Trading fee:</strong> an exchange may charge a percentage of the order value. The rate can differ for maker and taker orders or by fee tier.</li><li><strong>Spread:</strong> the execution price can differ from the displayed midpoint or last-traded price.</li><li><strong>Slippage:</strong> a market order may fill at several prices, especially in a thin market.</li><li><strong>Network or withdrawal fee:</strong> moving assets off an exchange may create a separate cost.</li><li><strong>Other costs:</strong> funding, borrowing, conversion charges and taxes may apply depending on the product and jurisdiction.</li></ul>
+<p>Check the fee schedule and actual order preview from your exchange. Do not assume that a calculator's percentage fee includes network costs, spread or tax.</p>
+<h2>2. Calculate net profit after buy and sell fees</h2>
+<p>Let quantity be <em>Q</em>, buy price <em>Pb</em>, sell price <em>Ps</em>, buy fee rate <em>fb</em> and sell fee rate <em>fs</em>. Enter fee rates as decimals in the equations (0.1% = 0.001).</p>
+<div class="formula"><strong>Total purchase cost</strong> = Q × Pb × (1 + fb)<br><strong>Net sale proceeds</strong> = Q × Ps × (1 − fs)<br><strong>Net profit or loss</strong> = Net sale proceeds − Total purchase cost</div>
+<p>These equations assume both fees are percentages of the trade value and are charged in the quote currency. If your exchange deducts fees in the base asset, a third-party token or a flat amount, adjust the calculation to match the actual fee method.</p>
+<h2>3. Worked example</h2>
+<p>Suppose you buy 0.2 units at $60,000 each. The buy fee is 0.1%, and the sell fee is also 0.1%. You later sell at $62,000.</p>
+<table><tbody><tr><th>Item</th><th>Calculation</th><th>Amount</th></tr><tr><td>Buy value</td><td>0.2 × $60,000</td><td>$12,000</td></tr><tr><td>Buy fee</td><td>$12,000 × 0.1%</td><td>$12</td></tr><tr><td>Total cost</td><td>$12,000 + $12</td><td>$12,012</td></tr><tr><td>Sell value</td><td>0.2 × $62,000</td><td>$12,400</td></tr><tr><td>Sell fee</td><td>$12,400 × 0.1%</td><td>$12.40</td></tr><tr><td>Net proceeds</td><td>$12,400 − $12.40</td><td>$12,387.60</td></tr><tr><td><strong>Net profit</strong></td><td>$12,387.60 − $12,012</td><td><strong>$375.60</strong></td></tr></tbody></table>
+<h2>4. Find the break-even sell price</h2>
+<p>The break-even price is the sell price at which net proceeds equal the total purchase cost. Under the same percentage-fee assumptions:</p>
+<div class="formula"><strong>Break-even sell price</strong> = [Q × Pb × (1 + fb)] ÷ [Q × (1 − fs)]</div>
+<p>Quantity cancels out, so the formula can also be written as Pb × (1 + fb) ÷ (1 − fs). In the example above, the break-even price is about $60,180.18 per unit. Selling below that level would produce a loss before any other costs.</p>
+<h2>5. Maker and taker fees are not the same thing</h2>
+<p>A limit order that adds liquidity may qualify for a maker rate; an order that immediately matches existing liquidity is generally treated as taker. The exact definitions and rates depend on the exchange. A limit order is not guaranteed to fill, and a marketable limit order may still be charged at the taker rate.</p>
+<h2>6. A quick checklist before relying on a result</h2>
+<ul><li>Use the actual executed quantity and average fill price, not an estimate from a chart.</li><li>Confirm whether the exchange charges the fee in quote currency, base asset or a separate token.</li><li>Include both buy-side and sell-side costs.</li><li>Account for spread, slippage, withdrawals, funding and taxes separately where relevant.</li><li>Keep records of fills and fees for your own accounting.</li></ul>
+<h2>Use the calculator</h2>
+<p>Open the <a href="./">Crypto Calculator</a> to estimate a trade, or read the <a href="./crypto-profit-calculator-en.html">crypto profit calculator guide</a> for more examples. Results are estimates based on the values you enter; they do not predict future prices.</p>
+<h2>Frequently asked questions</h2>
+<p><strong>Does a 0.1% fee apply once or twice?</strong><br>It depends on the trade. If the exchange charges 0.1% on both the buy and sell order, include both charges.</p>
+<p><strong>Does break-even include taxes?</strong><br>No. Tax treatment depends on your location and circumstances. Consult an appropriately qualified tax professional for personal advice.</p>
+<p><strong>Can fees change after I place an order?</strong><br>Fee tiers and promotional rates can change. Check the exchange's current fee schedule and the fee shown on your executed order.</p>
+<p><small>Educational information only. Cryptocurrency trading is risky and you can lose some or all of your capital. This page is not investment, tax or legal advice.</small></p>
+</article><footer class="footer"><a href="./privacy.html">Privacy</a> · <a href="./terms.html">Terms</a> · <a href="./contact.html">Contact</a></footer></main></body></html>
