@@ -3,7 +3,9 @@ import { spawnSync } from "node:child_process";
 import assert from "node:assert/strict";
 const html = readFileSync("index.html", "utf8");
 const checks = [
-  ["Persian document language", /<html[^>]+lang=["']fa["']/i],
+  ["English default document language", /<html[^>]+lang=.{0,3}en/i],
+  ["Persian translation markers", /data-fa=/],
+  ["language toggle", /id=.{0,3}lang/i],
   ["responsive viewport", /name=["']viewport["']/i],
   ["canonical URL", /rel=["']canonical["']/i],
   ["live price loader", /async function getPrices\s*\(/],
